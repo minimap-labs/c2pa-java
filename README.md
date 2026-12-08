@@ -53,7 +53,7 @@ By default the reader trusts the official C2PA trust list plus the legacy interi
 ## Installation
 
 ```kotlin
-dependencies { implementation("com.aayushmiglani:c2pa-java:0.1.0") }
+dependencies { implementation("dev.miglani:c2pa-java:0.2.0") }
 ```
 
 Until the first release reaches Maven Central, install it locally with `./gradlew :lib:publishToMavenLocal` and add `mavenLocal()` to your repositories.

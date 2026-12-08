@@ -1,4 +1,4 @@
-package com.aayushmiglani.c2pa.internal;
+package dev.miglani.c2pa.internal;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

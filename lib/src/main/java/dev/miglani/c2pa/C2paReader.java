@@ -1,8 +1,8 @@
-package com.aayushmiglani.c2pa;
+package dev.miglani.c2pa;
 
-import com.aayushmiglani.c2pa.internal.ByteArrayChannel;
-import com.aayushmiglani.c2pa.internal.MediaTypes;
-import com.aayushmiglani.c2pa.internal.NativeEngine;
+import dev.miglani.c2pa.internal.ByteArrayChannel;
+import dev.miglani.c2pa.internal.MediaTypes;
+import dev.miglani.c2pa.internal.NativeEngine;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.channels.FileChannel;

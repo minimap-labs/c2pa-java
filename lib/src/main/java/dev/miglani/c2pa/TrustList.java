@@ -1,4 +1,4 @@
-package com.aayushmiglani.c2pa;
+package dev.miglani.c2pa;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,7 +26,7 @@ public final class TrustList {
         }
     }
 
-    private static final String RESOURCE_ROOT = "/com/aayushmiglani/c2pa/trust/";
+    private static final String RESOURCE_ROOT = "/dev/miglani/c2pa/trust/";
 
     private final List<Anchors> anchors;
     private final boolean verifyTrust;

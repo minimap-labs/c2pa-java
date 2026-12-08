@@ -1,4 +1,4 @@
-package com.aayushmiglani.c2pa;
+package dev.miglani.c2pa;
 
 public class C2paException extends RuntimeException {
 

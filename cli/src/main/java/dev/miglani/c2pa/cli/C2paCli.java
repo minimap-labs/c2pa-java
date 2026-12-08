@@ -1,12 +1,12 @@
-package com.aayushmiglani.c2pa.cli;
+package dev.miglani.c2pa.cli;
 
-import com.aayushmiglani.c2pa.AiSignal;
-import com.aayushmiglani.c2pa.C2paException;
-import com.aayushmiglani.c2pa.C2paOptions;
-import com.aayushmiglani.c2pa.C2paReader;
-import com.aayushmiglani.c2pa.C2paResult;
-import com.aayushmiglani.c2pa.ManifestInfo;
-import com.aayushmiglani.c2pa.TrustList;
+import dev.miglani.c2pa.AiSignal;
+import dev.miglani.c2pa.C2paException;
+import dev.miglani.c2pa.C2paOptions;
+import dev.miglani.c2pa.C2paReader;
+import dev.miglani.c2pa.C2paResult;
+import dev.miglani.c2pa.ManifestInfo;
+import dev.miglani.c2pa.TrustList;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;

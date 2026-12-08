@@ -16,7 +16,7 @@ tasks.withType<JavaCompile>().configureEach {
 }
 
 application {
-    mainClass.set("com.aayushmiglani.c2pa.cli.C2paCli")
+    mainClass.set("dev.miglani.c2pa.cli.C2paCli")
     applicationName = "c2pa-inspect"
     applicationDefaultJvmArgs = listOf("--enable-native-access=ALL-UNNAMED")
 }

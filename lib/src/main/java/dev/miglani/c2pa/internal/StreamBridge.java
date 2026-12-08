@@ -1,7 +1,7 @@
-package com.aayushmiglani.c2pa.internal;
+package dev.miglani.c2pa.internal;
 
 import com.sun.jna.Pointer;
-import com.aayushmiglani.c2pa.C2paException;
+import dev.miglani.c2pa.C2paException;
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.channels.SeekableByteChannel;

@@ -11,7 +11,7 @@ plugins {
     id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
-group = "com.aayushmiglani"
+group = "dev.miglani"
 version = providers.gradleProperty("libraryVersion").get()
 
 base {
@@ -88,7 +88,7 @@ abstract class DownloadC2paNatives : DefaultTask() {
     }
 }
 
-val downloadC2paNatives by tasks.registering(DownloadC2paNatives::class) {
+val downloadC2paNatives = tasks.register<DownloadC2paNatives>("downloadC2paNatives") {
     nativeVersion.set(providers.gradleProperty("c2paNativeVersion"))
     platforms.set(
         mapOf(
@@ -138,7 +138,7 @@ mavenPublishing {
     if (providers.gradleProperty("signingInMemoryKey").isPresent || providers.gradleProperty("signing.keyId").isPresent) {
         signAllPublications()
     }
-    coordinates("com.aayushmiglani", "c2pa-java", version.toString())
+    coordinates("dev.miglani", "c2pa-java", version.toString())
     pom {
         name.set("c2pa-java")
         description.set("Read and validate C2PA Content Credentials, including AI-generation provenance, in JPEG, PNG, WebP and PDF from Java 17+, via the c2pa-rs C API.")

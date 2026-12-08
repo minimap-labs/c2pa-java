@@ -1,10 +1,10 @@
-package com.aayushmiglani.c2pa.internal;
+package dev.miglani.c2pa.internal;
 
 import com.sun.jna.Callback;
 import com.sun.jna.Library;
 import com.sun.jna.Native;
 import com.sun.jna.Pointer;
-import com.aayushmiglani.c2pa.C2paException;
+import dev.miglani.c2pa.C2paException;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 

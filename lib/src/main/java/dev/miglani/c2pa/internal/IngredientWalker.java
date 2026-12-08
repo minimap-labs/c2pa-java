@@ -1,6 +1,6 @@
-package com.aayushmiglani.c2pa.internal;
+package dev.miglani.c2pa.internal;
 
-import com.aayushmiglani.c2pa.AiSignal;
+import dev.miglani.c2pa.AiSignal;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;

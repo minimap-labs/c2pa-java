@@ -1,10 +1,10 @@
-package com.aayushmiglani.c2pa.internal;
+package dev.miglani.c2pa.internal;
 
-import com.aayushmiglani.c2pa.C2paResult;
-import com.aayushmiglani.c2pa.ManifestInfo;
-import com.aayushmiglani.c2pa.ValidationIssue;
-import com.aayushmiglani.c2pa.ValidationState;
-import com.aayushmiglani.c2pa.Verdict;
+import dev.miglani.c2pa.C2paResult;
+import dev.miglani.c2pa.ManifestInfo;
+import dev.miglani.c2pa.ValidationIssue;
+import dev.miglani.c2pa.ValidationState;
+import dev.miglani.c2pa.Verdict;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
