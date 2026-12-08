@@ -1,4 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#16a34a"/>
-  <text x="32" y="32" dy="0.35em" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="26" font-weight="600" fill="#ffffff">CJ</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="c2pa-java icon">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3F33C4"/>
+      <stop offset="1" stop-color="#221878"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="512" height="512" rx="114"/>
+    </clipPath>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="114" fill="url(#tile)"/>
+  <g clip-path="url(#clip)">
+    <path d="M392 300 H426 L458 332 H530" fill="none" stroke="#FFFFFF" stroke-opacity="0.32" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="458" cy="332" r="11" fill="#FFFFFF" fill-opacity="0.32"/>
+  </g>
+  <rect x="104" y="124" width="232" height="192" rx="30" fill="none" stroke="#FFFFFF" stroke-width="22"/>
+  <circle cx="170" cy="184" r="20" fill="none" stroke="#FFFFFF" stroke-width="16"/>
+  <path d="M126 290 L194 216 L234 258 L262 230 L304 276" fill="none" stroke="#FFFFFF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M336 250 L394 271 V314 C394 352 369 373 336 386 C303 373 278 352 278 314 V271 Z" fill="#F5B53D" stroke="#2A1F8C" stroke-width="18" stroke-linejoin="round"/>
+  <path d="M310 316 L329 335 L363 299" fill="none" stroke="#221878" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
