@@ -6,25 +6,12 @@
     </linearGradient>
   </defs>
   <rect x="0" y="0" width="512" height="512" rx="114" fill="url(#tile)"/>
-  <g fill="#FFFFFF" fill-opacity="0.16">
-    <rect x="104" y="104" width="64" height="64" rx="14"/>
-    <rect x="184" y="104" width="64" height="64" rx="14"/>
-    <rect x="264" y="104" width="64" height="64" rx="14"/>
-    <rect x="104" y="184" width="64" height="64" rx="14"/>
-    <rect x="264" y="184" width="64" height="64" rx="14"/>
-    <rect x="344" y="184" width="64" height="64" rx="14"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="24" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 168 V136 C100 116 116 100 136 100 H168"/>
+    <path d="M344 100 H376 C396 100 412 116 412 136 V168"/>
+    <path d="M100 344 V376 C100 396 116 412 136 412 H168"/>
+    <path d="M344 412 H376 C396 412 412 396 412 376 V344"/>
   </g>
-  <circle cx="376" cy="136" r="30" fill="#FFFFFF"/>
-  <g fill="#FFFFFF">
-    <rect x="184" y="184" width="64" height="64" rx="14"/>
-    <rect x="104" y="264" width="64" height="64" rx="14"/>
-    <rect x="184" y="264" width="64" height="64" rx="14"/>
-    <rect x="264" y="264" width="64" height="64" rx="14"/>
-    <rect x="344" y="264" width="64" height="64" rx="14"/>
-    <rect x="104" y="344" width="64" height="64" rx="14"/>
-    <rect x="184" y="344" width="64" height="64" rx="14"/>
-    <rect x="264" y="344" width="64" height="64" rx="14"/>
-  </g>
-  <rect x="344" y="344" width="64" height="64" rx="14" fill="#F5B53D"/>
-  <path d="M359 377 L371 389 L393 365" fill="none" stroke="#111116" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M248 150 C256 220 284 248 354 256 C284 264 256 292 248 362 C240 292 212 264 142 256 C212 248 240 220 248 150 Z" fill="#F5B53D"/>
+  <path d="M338 140 C341 165 351 175 376 178 C351 181 341 191 338 216 C335 191 325 181 300 178 C325 175 335 165 338 140 Z" fill="#FFFFFF"/>
 </svg>
