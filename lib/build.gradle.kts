@@ -143,7 +143,7 @@ mavenPublishing {
         name.set("c2pa-java")
         description.set("Read and validate C2PA Content Credentials, including AI-generation provenance, in JPEG, PNG, WebP and PDF from Java 17+, via the c2pa-rs C API.")
         inceptionYear.set("2026")
-        url.set("https://github.com/AayushMiglani/c2pa-java")
+        url.set("https://github.com/minimap-labs/c2pa-java")
         licenses {
             license {
                 name.set("MIT License")
@@ -158,10 +158,14 @@ mavenPublishing {
                 url.set("https://github.com/AayushMiglani")
             }
         }
+        organization {
+            name.set("minimap-labs")
+            url.set("https://github.com/minimap-labs")
+        }
         scm {
-            url.set("https://github.com/AayushMiglani/c2pa-java")
-            connection.set("scm:git:git://github.com/AayushMiglani/c2pa-java.git")
-            developerConnection.set("scm:git:ssh://git@github.com/AayushMiglani/c2pa-java.git")
+            url.set("https://github.com/minimap-labs/c2pa-java")
+            connection.set("scm:git:git://github.com/minimap-labs/c2pa-java.git")
+            developerConnection.set("scm:git:ssh://git@github.com/minimap-labs/c2pa-java.git")
         }
     }
 }
