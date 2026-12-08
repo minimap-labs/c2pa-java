@@ -2,15 +2,43 @@
 
 # c2pa-java
 
+[![Maven Central](https://img.shields.io/maven-central/v/dev.miglani/c2pa-java)](https://central.sonatype.com/artifact/dev.miglani/c2pa-java)
+
 Read and validate [C2PA Content Credentials](https://c2pa.org) from Java 17+.
 
 Point it at a JPEG, PNG, WebP or PDF and it tells you whether the file carries a signed C2PA manifest, whether that manifest is valid and trusted, who signed it, and whether it records AI generation or AI editing. OpenAI, Google, Adobe Firefly and others embed these manifests in AI-generated images.
 
-It wraps the official [c2pa-rs](https://github.com/contentauth/c2pa-rs) SDK through its C API, so validation is done by the reference implementation, not a re-implementation.
+It wraps the official [c2pa-rs](https://github.com/contentauth/c2pa-rs) SDK (currently 0.92.5) through its C API, so validation is done by the reference implementation, not a re-implementation.
+
+## Installation
+
+Gradle:
+
+```kotlin
+repositories { mavenCentral() }
+dependencies { implementation("dev.miglani:c2pa-java:0.2.0") }
+```
+
+Maven:
+
+```xml
+<dependency>
+  <groupId>dev.miglani</groupId>
+  <artifactId>c2pa-java</artifactId>
+  <version>0.2.0</version>
+</dependency>
+```
+
+On JDK 24+, run with `--enable-native-access=ALL-UNNAMED` to silence JNA's native-access warning.
+
+Upgrading from 0.1.0: the coordinates moved from `com.aayushmiglani:c2pa-java` to `dev.miglani:c2pa-java`, and the package from `com.aayushmiglani.c2pa` to `dev.miglani.c2pa`. The API is otherwise unchanged.
 
 ## Usage
 
 ```java
+import dev.miglani.c2pa.C2paReader;
+import dev.miglani.c2pa.C2paResult;
+
 try (C2paReader reader = C2paReader.create()) {
     C2paResult result = reader.read(Path.of("bill.jpg"));
 
@@ -50,16 +78,6 @@ C2paOptions options = C2paOptions.defaults()
 
 By default the reader trusts the official C2PA trust list plus the legacy interim list (both bundled), and blocks all outbound network requests, so untrusted uploads cannot make the SDK fetch URLs of their choosing.
 
-## Installation
-
-```kotlin
-dependencies { implementation("dev.miglani:c2pa-java:0.2.0") }
-```
-
-Until the first release reaches Maven Central, install it locally with `./gradlew :lib:publishToMavenLocal` and add `mavenLocal()` to your repositories.
-
-On JDK 24+, run with `--enable-native-access=ALL-UNNAMED` to silence JNA's native-access warning.
-
 ## Platforms
 
 The jar bundles c2pa-rs native libraries for:
@@ -76,6 +94,12 @@ Alpine (musl) and Amazon Linux 2 are not supported. To use your own build, set `
 ./gradlew :cli:installDist
 cli/build/install/c2pa-inspect/bin/c2pa-inspect photo.jpg more-files/
 ```
+
+## Releasing
+
+1. Bump `libraryVersion` in `gradle.properties` and commit.
+2. Push a matching tag, e.g. `git tag v0.2.1 && git push origin v0.2.1`.
+3. The release workflow builds, signs and uploads the bundle to the Central Portal. Review the deployment at [central.sonatype.com](https://central.sonatype.com/publishing/deployments) and click Publish.
 
 ## License
 
