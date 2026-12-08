@@ -1,11 +1,11 @@
-package dev.c2pajava.internal;
+package com.aayushmiglani.c2pa.internal;
 
 import com.sun.jna.Pointer;
-import dev.c2pajava.C2paException;
-import dev.c2pajava.C2paOptions;
-import dev.c2pajava.C2paResult;
-import dev.c2pajava.ValidationState;
-import dev.c2pajava.Verdict;
+import com.aayushmiglani.c2pa.C2paException;
+import com.aayushmiglani.c2pa.C2paOptions;
+import com.aayushmiglani.c2pa.C2paResult;
+import com.aayushmiglani.c2pa.ValidationState;
+import com.aayushmiglani.c2pa.Verdict;
 import java.nio.channels.SeekableByteChannel;
 import java.util.List;
 import java.util.Optional;

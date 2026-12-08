@@ -1,7 +1,7 @@
-package dev.c2pajava.internal;
+package com.aayushmiglani.c2pa.internal;
 
-import dev.c2pajava.C2paOptions;
-import dev.c2pajava.TrustList;
+import com.aayushmiglani.c2pa.C2paOptions;
+import com.aayushmiglani.c2pa.TrustList;
 import java.util.Locale;
 import java.util.stream.Collectors;
 

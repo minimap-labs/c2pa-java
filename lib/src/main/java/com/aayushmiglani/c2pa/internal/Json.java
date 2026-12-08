@@ -1,4 +1,4 @@
-package dev.c2pajava.internal;
+package com.aayushmiglani.c2pa.internal;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;

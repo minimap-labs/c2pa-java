@@ -1,4 +1,4 @@
-package dev.c2pajava;
+package com.aayushmiglani.c2pa;
 
 import java.util.Objects;
 import java.util.Optional;

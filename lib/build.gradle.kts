@@ -8,18 +8,14 @@ import java.util.zip.ZipInputStream
 
 plugins {
     `java-library`
-    `maven-publish`
+    id("com.vanniktech.maven.publish") version "0.37.0"
 }
 
-group = "dev.c2pajava"
-version = "0.1.0"
+group = "com.aayushmiglani"
+version = providers.gradleProperty("libraryVersion").get()
 
 base {
     archivesName.set("c2pa-java")
-}
-
-java {
-    withSourcesJar()
 }
 
 repositories {
@@ -118,8 +114,13 @@ sourceSets {
     }
 }
 
-tasks.named<Jar>("sourcesJar") {
+tasks.withType<Jar>().matching { it.name == "sourcesJar" }.configureEach {
     exclude("darwin-*/**", "linux-*/**")
+}
+
+tasks.withType<Javadoc>().configureEach {
+    exclude("**/internal/**")
+    (options as StandardJavadocDocletOptions).addStringOption("Xdoclint:none", "-quiet")
 }
 
 tasks.jar {
@@ -132,11 +133,35 @@ tasks.jar {
     }
 }
 
-publishing {
-    publications {
-        create<MavenPublication>("maven") {
-            artifactId = "c2pa-java"
-            from(components["java"])
+mavenPublishing {
+    publishToMavenCentral()
+    if (providers.gradleProperty("signingInMemoryKey").isPresent || providers.gradleProperty("signing.keyId").isPresent) {
+        signAllPublications()
+    }
+    coordinates("com.aayushmiglani", "c2pa-java", version.toString())
+    pom {
+        name.set("c2pa-java")
+        description.set("Read and validate C2PA Content Credentials, including AI-generation provenance, in JPEG, PNG, WebP and PDF from Java 17+, via the c2pa-rs C API.")
+        inceptionYear.set("2026")
+        url.set("https://github.com/AayushMiglani/c2pa-java")
+        licenses {
+            license {
+                name.set("MIT License")
+                url.set("https://opensource.org/licenses/MIT")
+                distribution.set("repo")
+            }
+        }
+        developers {
+            developer {
+                id.set("AayushMiglani")
+                name.set("AayushMiglani")
+                url.set("https://github.com/AayushMiglani")
+            }
+        }
+        scm {
+            url.set("https://github.com/AayushMiglani/c2pa-java")
+            connection.set("scm:git:git://github.com/AayushMiglani/c2pa-java.git")
+            developerConnection.set("scm:git:ssh://git@github.com/AayushMiglani/c2pa-java.git")
         }
     }
 }

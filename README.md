@@ -52,16 +52,11 @@ By default the reader trusts the official C2PA trust list plus the legacy interi
 
 ## Installation
 
-Not yet on Maven Central. Build and install to your local Maven repository:
-
-```sh
-./gradlew :lib:publishToMavenLocal
-```
-
 ```kotlin
-repositories { mavenLocal() }
-dependencies { implementation("dev.c2pajava:c2pa-java:0.1.0") }
+dependencies { implementation("com.aayushmiglani:c2pa-java:0.1.0") }
 ```
+
+Until the first release reaches Maven Central, install it locally with `./gradlew :lib:publishToMavenLocal` and add `mavenLocal()` to your repositories.
 
 On JDK 24+, run with `--enable-native-access=ALL-UNNAMED` to silence JNA's native-access warning.
 

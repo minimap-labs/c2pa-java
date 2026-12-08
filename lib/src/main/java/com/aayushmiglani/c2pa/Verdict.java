@@ -1,4 +1,4 @@
-package dev.c2pajava;
+package com.aayushmiglani.c2pa;
 
 public enum Verdict {
     AI_GENERATED,

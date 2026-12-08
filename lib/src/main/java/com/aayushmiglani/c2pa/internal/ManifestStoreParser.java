@@ -1,10 +1,10 @@
-package dev.c2pajava.internal;
+package com.aayushmiglani.c2pa.internal;
 
-import dev.c2pajava.C2paResult;
-import dev.c2pajava.ManifestInfo;
-import dev.c2pajava.ValidationIssue;
-import dev.c2pajava.ValidationState;
-import dev.c2pajava.Verdict;
+import com.aayushmiglani.c2pa.C2paResult;
+import com.aayushmiglani.c2pa.ManifestInfo;
+import com.aayushmiglani.c2pa.ValidationIssue;
+import com.aayushmiglani.c2pa.ValidationState;
+import com.aayushmiglani.c2pa.Verdict;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;

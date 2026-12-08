@@ -1,8 +1,8 @@
-package dev.c2pajava;
+package com.aayushmiglani.c2pa;
 
-import dev.c2pajava.internal.ByteArrayChannel;
-import dev.c2pajava.internal.MediaTypes;
-import dev.c2pajava.internal.NativeEngine;
+import com.aayushmiglani.c2pa.internal.ByteArrayChannel;
+import com.aayushmiglani.c2pa.internal.MediaTypes;
+import com.aayushmiglani.c2pa.internal.NativeEngine;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.channels.FileChannel;

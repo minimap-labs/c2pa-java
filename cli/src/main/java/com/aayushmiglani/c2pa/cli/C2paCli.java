@@ -1,12 +1,12 @@
-package dev.c2pajava.cli;
+package com.aayushmiglani.c2pa.cli;
 
-import dev.c2pajava.AiSignal;
-import dev.c2pajava.C2paException;
-import dev.c2pajava.C2paOptions;
-import dev.c2pajava.C2paReader;
-import dev.c2pajava.C2paResult;
-import dev.c2pajava.ManifestInfo;
-import dev.c2pajava.TrustList;
+import com.aayushmiglani.c2pa.AiSignal;
+import com.aayushmiglani.c2pa.C2paException;
+import com.aayushmiglani.c2pa.C2paOptions;
+import com.aayushmiglani.c2pa.C2paReader;
+import com.aayushmiglani.c2pa.C2paResult;
+import com.aayushmiglani.c2pa.ManifestInfo;
+import com.aayushmiglani.c2pa.TrustList;
 import java.io.PrintStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
