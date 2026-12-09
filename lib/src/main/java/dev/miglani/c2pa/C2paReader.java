@@ -1,6 +1,7 @@
 package dev.miglani.c2pa;
 
 import dev.miglani.c2pa.internal.ByteArrayChannel;
+import dev.miglani.c2pa.internal.Fallbacks;
 import dev.miglani.c2pa.internal.MediaTypes;
 import dev.miglani.c2pa.internal.NativeEngine;
 import java.io.IOException;
@@ -45,24 +46,16 @@ public final class C2paReader implements AutoCloseable {
 
     public C2paResult read(Path file) {
         Objects.requireNonNull(file, "file");
-        try {
-            long size = Files.size(file);
-            if (size > options.maxInputBytes()) {
-                throw new C2paException("File exceeds maxInputBytes (" + size + " > " + options.maxInputBytes() + "): " + file);
-            }
-            String mediaType = MediaTypes.detect(file)
-                    .orElseThrow(() -> new C2paException("Cannot determine media type of " + file));
-            return read(file, mediaType);
-        } catch (IOException e) {
-            throw new C2paException("Failed to read " + file, e);
-        }
+        return read(file, detectMediaType(file));
     }
 
     public C2paResult read(Path file, String mediaType) {
         Objects.requireNonNull(file, "file");
         Objects.requireNonNull(mediaType, "mediaType");
+        checkSize(file);
         try (FileChannel channel = FileChannel.open(file, StandardOpenOption.READ)) {
-            return withEngine(() -> engine.read(channel, mediaType));
+            C2paResult result = withEngine(() -> engine.read(channel, mediaType));
+            return Fallbacks.apply(result, fileContent(file), mediaType, options);
         } catch (IOException e) {
             throw new C2paException("Failed to read " + file, e);
         }
@@ -82,7 +75,8 @@ public final class C2paReader implements AutoCloseable {
             throw new C2paException("Content exceeds maxInputBytes (" + content.length + ")");
         }
         SeekableByteChannel channel = new ByteArrayChannel(content);
-        return withEngine(() -> engine.read(channel, mediaType));
+        C2paResult result = withEngine(() -> engine.read(channel, mediaType));
+        return Fallbacks.apply(result, byteContent(content), mediaType, options);
     }
 
     public C2paResult read(InputStream in, String mediaType) {
@@ -98,6 +92,85 @@ public final class C2paReader implements AutoCloseable {
         } catch (IOException e) {
             throw new C2paException("Failed to read input stream", e);
         }
+    }
+
+    public C2paResult readFragment(Path initSegment, Path fragment) {
+        Objects.requireNonNull(initSegment, "initSegment");
+        return readFragment(initSegment, fragment, detectMediaType(initSegment));
+    }
+
+    public C2paResult readFragment(Path initSegment, Path fragment, String mediaType) {
+        Objects.requireNonNull(initSegment, "initSegment");
+        Objects.requireNonNull(fragment, "fragment");
+        Objects.requireNonNull(mediaType, "mediaType");
+        checkSize(initSegment);
+        checkSize(fragment);
+        try (FileChannel init = FileChannel.open(initSegment, StandardOpenOption.READ);
+             FileChannel part = FileChannel.open(fragment, StandardOpenOption.READ)) {
+            return withEngine(() -> engine.readFragment(init, part, mediaType));
+        } catch (IOException e) {
+            throw new C2paException("Failed to read fragment " + fragment + " with init segment " + initSegment, e);
+        }
+    }
+
+    public C2paResult readFragment(byte[] initSegment, byte[] fragment, String mediaType) {
+        Objects.requireNonNull(initSegment, "initSegment");
+        Objects.requireNonNull(fragment, "fragment");
+        Objects.requireNonNull(mediaType, "mediaType");
+        if ((long) initSegment.length + fragment.length > options.maxInputBytes()) {
+            throw new C2paException("Init segment and fragment exceed maxInputBytes ("
+                    + ((long) initSegment.length + fragment.length) + ")");
+        }
+        return withEngine(() -> engine.readFragment(new ByteArrayChannel(initSegment), new ByteArrayChannel(fragment),
+                mediaType));
+    }
+
+    private String detectMediaType(Path file) {
+        try {
+            return MediaTypes.detect(file)
+                    .orElseThrow(() -> new C2paException("Cannot determine media type of " + file));
+        } catch (IOException e) {
+            throw new C2paException("Failed to read " + file, e);
+        }
+    }
+
+    private void checkSize(Path file) {
+        try {
+            long size = Files.size(file);
+            if (size > options.maxInputBytes()) {
+                throw new C2paException("File exceeds maxInputBytes (" + size + " > " + options.maxInputBytes() + "): " + file);
+            }
+        } catch (IOException e) {
+            throw new C2paException("Failed to read " + file, e);
+        }
+    }
+
+    private static Fallbacks.Content fileContent(Path file) {
+        return new Fallbacks.Content() {
+            @Override
+            public SeekableByteChannel open() throws IOException {
+                return FileChannel.open(file, StandardOpenOption.READ);
+            }
+
+            @Override
+            public byte[] bytes() throws IOException {
+                return Files.readAllBytes(file);
+            }
+        };
+    }
+
+    private static Fallbacks.Content byteContent(byte[] content) {
+        return new Fallbacks.Content() {
+            @Override
+            public SeekableByteChannel open() {
+                return new ByteArrayChannel(content);
+            }
+
+            @Override
+            public byte[] bytes() {
+                return content.clone();
+            }
+        };
     }
 
     private C2paResult withEngine(Supplier<C2paResult> action) {

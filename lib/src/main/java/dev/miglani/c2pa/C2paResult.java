@@ -7,6 +7,7 @@ import java.util.Optional;
 public record C2paResult(
         Verdict verdict,
         ValidationState validationState,
+        Evidence evidence,
         Optional<ManifestInfo> activeManifest,
         List<AiSignal> aiSignals,
         List<ValidationIssue> validationFailures,
@@ -17,6 +18,7 @@ public record C2paResult(
     public C2paResult {
         Objects.requireNonNull(verdict, "verdict");
         Objects.requireNonNull(validationState, "validationState");
+        Objects.requireNonNull(evidence, "evidence");
         activeManifest = activeManifest == null ? Optional.empty() : activeManifest;
         aiSignals = aiSignals == null ? List.of() : List.copyOf(aiSignals);
         validationFailures = validationFailures == null ? List.of() : List.copyOf(validationFailures);
@@ -31,6 +33,10 @@ public record C2paResult(
 
     public boolean isAiFlagged() {
         return verdict == Verdict.AI_GENERATED || verdict == Verdict.AI_EDITED;
+    }
+
+    public boolean isVerifiedCapture() {
+        return verdict == Verdict.VERIFIED_CAPTURE;
     }
 
     public boolean isSignatureValid() {

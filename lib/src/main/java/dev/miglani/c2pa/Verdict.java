@@ -3,7 +3,9 @@ package dev.miglani.c2pa;
 public enum Verdict {
     AI_GENERATED,
     AI_EDITED,
+    VERIFIED_CAPTURE,
     NO_AI_SIGNAL,
+    NO_AI_SIGNAL_UNTRUSTED,
     INVALID_MANIFEST,
     REMOTE_MANIFEST_NOT_FETCHED,
     UNREADABLE_ASSET,

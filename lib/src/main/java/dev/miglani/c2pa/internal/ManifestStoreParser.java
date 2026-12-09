@@ -1,6 +1,8 @@
 package dev.miglani.c2pa.internal;
 
+import dev.miglani.c2pa.AiSignal;
 import dev.miglani.c2pa.C2paResult;
+import dev.miglani.c2pa.Evidence;
 import dev.miglani.c2pa.ManifestInfo;
 import dev.miglani.c2pa.ValidationIssue;
 import dev.miglani.c2pa.ValidationState;
@@ -24,29 +26,41 @@ final class ManifestStoreParser {
         Optional<String> rawJson = includeJson ? Optional.of(json) : Optional.empty();
 
         if (activeLabel.isEmpty() || !manifests.containsKey(activeLabel.get())) {
-            return new C2paResult(Verdict.INVALID_MANIFEST, ValidationState.INVALID, Optional.empty(), List.of(),
-                    failures, Optional.empty(), Optional.of("Manifest store has no active manifest"), rawJson);
+            return new C2paResult(Verdict.INVALID_MANIFEST, ValidationState.INVALID, Evidence.INVALID_MANIFEST,
+                    Optional.empty(), List.of(), failures, Optional.empty(),
+                    Optional.of("Manifest store has no active manifest"), rawJson);
         }
 
         String active = activeLabel.get();
         IngredientWalker.Result traversal = IngredientWalker.walk(manifests, active);
         ManifestInfo info = manifestInfo(active, Json.object(manifests.get(active)), traversal.digitalSourceTypes());
-        Verdict verdict = verdict(traversal, state);
-        return new C2paResult(verdict, state, Optional.of(info), traversal.signals(), failures,
-                Optional.empty(), Optional.empty(), rawJson);
+        return new C2paResult(verdict(traversal, state), state, evidence(state), Optional.of(info),
+                traversal.signals(), failures, Optional.empty(), Optional.empty(), rawJson);
     }
 
     private static Verdict verdict(IngredientWalker.Result traversal, ValidationState state) {
         if (traversal.generatedOrigin()) {
             return Verdict.AI_GENERATED;
         }
-        if (!traversal.signals().isEmpty()) {
+        if (traversal.signals().stream().anyMatch(AiSignal::isAiUse)) {
             return Verdict.AI_EDITED;
         }
         if (state == ValidationState.INVALID) {
             return Verdict.INVALID_MANIFEST;
         }
-        return Verdict.NO_AI_SIGNAL;
+        if (state != ValidationState.TRUSTED) {
+            return Verdict.NO_AI_SIGNAL_UNTRUSTED;
+        }
+        return traversal.captureOrigin() ? Verdict.VERIFIED_CAPTURE : Verdict.NO_AI_SIGNAL;
+    }
+
+    private static Evidence evidence(ValidationState state) {
+        return switch (state) {
+            case TRUSTED -> Evidence.TRUSTED_MANIFEST;
+            case VALID -> Evidence.UNTRUSTED_MANIFEST;
+            case INVALID -> Evidence.INVALID_MANIFEST;
+            case NOT_PRESENT -> Evidence.NONE;
+        };
     }
 
     private static ManifestInfo manifestInfo(String label, Map<String, Object> manifest, List<String> sourceTypes) {

@@ -4,6 +4,7 @@ import com.sun.jna.Pointer;
 import dev.miglani.c2pa.C2paException;
 import dev.miglani.c2pa.C2paOptions;
 import dev.miglani.c2pa.C2paResult;
+import dev.miglani.c2pa.Evidence;
 import dev.miglani.c2pa.ValidationState;
 import dev.miglani.c2pa.Verdict;
 import java.nio.channels.SeekableByteChannel;
@@ -33,14 +34,33 @@ public final class NativeEngine implements AutoCloseable {
     }
 
     public C2paResult read(SeekableByteChannel channel, String mediaType) {
-        Pointer reader = lib.c2pa_reader_from_context(context);
-        if (reader == null) {
-            throw new C2paException("Failed to create native reader: " + NativeC2pa.lastError());
-        }
+        Pointer reader = newReader();
         Pointer configured;
         try (StreamBridge.Handle handle = StreamBridge.open(channel)) {
             configured = lib.c2pa_reader_with_stream(reader, mediaType, handle.stream());
         }
+        return readConfigured(configured);
+    }
+
+    public C2paResult readFragment(SeekableByteChannel initSegment, SeekableByteChannel fragment, String mediaType) {
+        Pointer reader = newReader();
+        Pointer configured;
+        try (StreamBridge.Handle init = StreamBridge.open(initSegment);
+             StreamBridge.Handle part = StreamBridge.open(fragment)) {
+            configured = lib.c2pa_reader_with_fragment(reader, mediaType, init.stream(), part.stream());
+        }
+        return readConfigured(configured);
+    }
+
+    private Pointer newReader() {
+        Pointer reader = lib.c2pa_reader_from_context(context);
+        if (reader == null) {
+            throw new C2paException("Failed to create native reader: " + NativeC2pa.lastError());
+        }
+        return reader;
+    }
+
+    private C2paResult readConfigured(Pointer configured) {
         if (configured == null) {
             return fromError(NativeC2pa.lastError());
         }
@@ -85,7 +105,8 @@ public final class NativeEngine implements AutoCloseable {
     }
 
     private static C2paResult failure(Verdict verdict, ValidationState state, Optional<String> remote, String error) {
-        return new C2paResult(verdict, state, Optional.empty(), List.of(), List.of(), remote,
+        Evidence evidence = state == ValidationState.INVALID ? Evidence.INVALID_MANIFEST : Evidence.NONE;
+        return new C2paResult(verdict, state, evidence, Optional.empty(), List.of(), List.of(), remote,
                 Optional.ofNullable(error), Optional.empty());
     }
 

@@ -52,6 +52,8 @@ public interface NativeC2pa extends Library {
 
     Pointer c2pa_reader_with_stream(Pointer reader, String format, Pointer stream);
 
+    Pointer c2pa_reader_with_fragment(Pointer reader, String format, Pointer stream, Pointer fragment);
+
     Pointer c2pa_reader_json(Pointer reader);
 
     Pointer c2pa_create_stream(Pointer context, ReadCallback reader, SeekCallback seeker, WriteCallback writer, FlushCallback flusher);
@@ -92,7 +94,8 @@ public interface NativeC2pa extends Library {
             } catch (UnsatisfiedLinkError e) {
                 throw new C2paException("Unable to load the c2pa native library for platform "
                         + com.sun.jna.Platform.RESOURCE_PREFIX
-                        + ". Bundled platforms: darwin-aarch64, linux-x86-64, linux-aarch64 (glibc 2.34+). Set -D"
+                        + ". Bundled platforms: darwin-aarch64, darwin-x86-64, linux-x86-64, linux-aarch64 (glibc 2.34+),"
+                        + " win32-x86-64, win32-aarch64. Set -D"
                         + PATH_PROPERTY + " or " + PATH_ENV + " to an explicit libc2pa_c path.", e);
             }
         }

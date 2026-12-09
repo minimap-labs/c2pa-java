@@ -48,6 +48,38 @@ public final class Json {
         return string(object.get(key));
     }
 
+    public static String write(Object value) {
+        StringBuilder out = new StringBuilder();
+        writeValue(value, out);
+        return out.toString();
+    }
+
+    private static void writeValue(Object value, StringBuilder out) {
+        if (value instanceof Map<?, ?> map) {
+            out.append('{');
+            boolean first = true;
+            for (Map.Entry<?, ?> entry : map.entrySet()) {
+                out.append(first ? "" : ",").append(quote(String.valueOf(entry.getKey()))).append(':');
+                writeValue(entry.getValue(), out);
+                first = false;
+            }
+            out.append('}');
+        } else if (value instanceof List<?> list) {
+            out.append('[');
+            for (int i = 0; i < list.size(); i++) {
+                out.append(i == 0 ? "" : ",");
+                writeValue(list.get(i), out);
+            }
+            out.append(']');
+        } else if (value instanceof String s) {
+            out.append(quote(s));
+        } else if (value instanceof BigDecimal || value instanceof Boolean) {
+            out.append(value);
+        } else {
+            out.append("null");
+        }
+    }
+
     public static String quote(String value) {
         StringBuilder out = new StringBuilder(value.length() + 16).append('"');
         for (int i = 0; i < value.length(); i++) {

@@ -75,7 +75,7 @@ abstract class DownloadC2paNatives : DefaultTask() {
             ZipInputStream(archive.inputStream().buffered()).use { zip ->
                 generateSequence { zip.nextEntry }.forEach { entry ->
                     val name = entry.name.substringAfterLast('/')
-                    if (entry.name.startsWith("lib/") && (name == "libc2pa_c.so" || name == "libc2pa_c.dylib")) {
+                    if (entry.name.startsWith("lib/") && (name == "libc2pa_c.so" || name == "libc2pa_c.dylib" || name == "c2pa_c.dll")) {
                         targetDir.resolve(name).outputStream().use { zip.copyTo(it) }
                         extracted = true
                     }
@@ -93,8 +93,11 @@ val downloadC2paNatives = tasks.register<DownloadC2paNatives>("downloadC2paNativ
     platforms.set(
         mapOf(
             "darwin-aarch64" to "aarch64-apple-darwin",
+            "darwin-x86-64" to "x86_64-apple-darwin",
             "linux-x86-64" to "x86_64-unknown-linux-gnu",
             "linux-aarch64" to "aarch64-unknown-linux-gnu",
+            "win32-x86-64" to "x86_64-pc-windows-msvc",
+            "win32-aarch64" to "aarch64-pc-windows-msvc",
         )
     )
     checksums.set(
@@ -102,6 +105,9 @@ val downloadC2paNatives = tasks.register<DownloadC2paNatives>("downloadC2paNativ
             "aarch64-apple-darwin" to "e685724679a194dac08586d2e8c17d9fd3dd62e7454c645ce8ac3ca5d9b45c52",
             "x86_64-unknown-linux-gnu" to "cf4737cb4e69e1e87767e613e7282ddaf7b5aaf6ddb786f2f864af7f43157c87",
             "aarch64-unknown-linux-gnu" to "4872e80158db59911797164f4a2f93fd33526eeb4ed29d312710a207d9513651",
+            "x86_64-apple-darwin" to "86c4e524cd2d40597851967add98a0c3c46fa2fc10318ae3bd8c0e5f606d6b5f",
+            "x86_64-pc-windows-msvc" to "3f35d42be06b121892978c538c98f058b1209b018c999aa296945245c849e4e9",
+            "aarch64-pc-windows-msvc" to "b5314462b35b9da241e24865459486a1f3144146b60faff715e7165b9bdf5367",
         )
     )
     outputDir.set(layout.buildDirectory.dir("generated/c2pa-natives"))
@@ -115,7 +121,7 @@ sourceSets {
 }
 
 tasks.withType<Jar>().matching { it.name == "sourcesJar" }.configureEach {
-    exclude("darwin-*/**", "linux-*/**")
+    exclude("darwin-*/**", "linux-*/**", "win32-*/**")
 }
 
 tasks.withType<Javadoc>().configureEach {
